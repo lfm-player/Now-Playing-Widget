@@ -1,5 +1,5 @@
 
-# laut.fm Now Playing Widget V1
+# laut.fm Now Playing Widget V1.1
 
 Mit dem kostenlosen laut.fm Now Playing Widget kannst du deinen Radiosender ganz einfach auf deiner eigenen Homepage präsentieren.
 
