@@ -13,6 +13,9 @@
     color-scheme:dark;
     --text:#f4f8ff;
     --muted:#9db0ca;
+    --station-color:#9db0ca;
+    --track-color:#d0d9e8;
+    --live-color:#48d6f4;
     --blue:#3988ff;
     --cyan:#48d6f4;
     --panel-bg:#10233d;
@@ -176,6 +179,13 @@ button:active {
     object-fit:cover;
     display:block
 }
+.widget.font-normal .artist,
+.widget.font-normal .track {
+    font-weight:400
+}
+.widget.no-stripe:before {
+    display:none
+}
 .fallback {
     color:var(--cyan);
     font-size:27px
@@ -193,7 +203,7 @@ button:active {
     display:inline-flex;
     align-items:center;
     gap:6px;
-    color:var(--cyan);
+    color:var(--live-color);
     font-size:10px;
     font-weight:850;
     letter-spacing:1.25px;
@@ -204,11 +214,11 @@ button:active {
     width:6px;
     height:6px;
     border-radius:50%;
-    background:var(--cyan);
-    box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 12%,transparent)
+    background:var(--live-color);
+    box-shadow:0 0 0 4px color-mix(in srgb,var(--live-color) 12%,transparent)
 }
 .station {
-    color:var(--muted);
+    color:var(--station-color);
     font-size:11px;
     font-weight:650;
     overflow:hidden;
@@ -230,7 +240,7 @@ button:active {
     min-width:0;
     width:100%;
     margin:0;
-    color:color-mix(in srgb,var(--text) 76%,var(--muted));
+    color:var(--track-color);
     font-size:13px;
     line-height:1.35;
     overflow:hidden;
@@ -710,6 +720,45 @@ button:active {
         <input aria-label="Schriftfarbe auswählen" id="text-picker" type="color" value="#f4f8ff"/>
        </div>
       </div>
+      <div class="field">
+       <label for="station-text-picker">Sendername – Schriftfarbe</label>
+       <div class="color-row">
+        <input aria-label="Hex-Farbwert Sendername" id="station-text-hex" maxlength="7" type="text" value="#9db0ca"/>
+        <input aria-label="Farbe Sendername auswählen" id="station-text-picker" type="color" value="#9db0ca"/>
+       </div>
+      </div>
+      <div class="field">
+       <label for="track-text-picker">Laufender Titel – Schriftfarbe</label>
+       <div class="color-row">
+        <input aria-label="Hex-Farbwert laufender Titel" id="track-text-hex" maxlength="7" type="text" value="#d0d9e8"/>
+        <input aria-label="Farbe laufender Titel auswählen" id="track-text-picker" type="color" value="#d0d9e8"/>
+       </div>
+      </div>
+      <div class="field">
+       <label for="live-text-picker">LIVE-Anzeige – Schriftfarbe</label>
+       <div class="color-row">
+        <input aria-label="Hex-Farbwert LIVE-Anzeige" id="live-text-hex" maxlength="7" type="text" value="#48d6f4"/>
+        <input aria-label="Farbe LIVE-Anzeige auswählen" id="live-text-picker" type="color" value="#48d6f4"/>
+       </div>
+      </div>
+      <fieldset class="field cover-options" style="border:1px solid rgba(148,184,230,.2);border-radius:12px;padding:10px 12px;margin:0 0 13px;">
+       <legend style="padding:0 5px;color:var(--muted);font-size:11px;font-weight:700;">Schrift</legend>
+       <label class="checkline"><input name="font-weight" type="radio" value="bold" id="font-bold" checked> Fett</label>
+       <label class="checkline"><input name="font-weight" type="radio" value="normal" id="font-normal"> Normal</label>
+      </fieldset>
+      <fieldset class="field cover-options" style="border:1px solid rgba(148,184,230,.2);border-radius:12px;padding:10px 12px;margin:0 0 13px;">
+       <legend style="padding:0 5px;color:var(--muted);font-size:11px;font-weight:700;">Seitenstrich</legend>
+       <div style="display:flex;align-items:center;gap:10px;margin:7px 0 14px;">
+        <svg aria-hidden="true" width="48" height="28" viewBox="0 0 48 28" style="flex:0 0 48px;display:block;">
+         <rect x="1" y="1" width="46" height="26" rx="6" fill="#10233d" stroke="rgba(148,184,230,.35)"/>
+         <path d="M7 2v24" stroke="#48d6f4" stroke-width="2.5" stroke-linecap="round"/>
+         <path d="M7 2v24" stroke="#3988ff" stroke-width="1" stroke-linecap="round" opacity=".8"/>
+         <rect x="14" y="8" width="25" height="3" rx="1.5" fill="#9db0ca" opacity=".8"/>
+         <rect x="14" y="15" width="18" height="3" rx="1.5" fill="#9db0ca" opacity=".5"/>
+        </svg>
+        <label class="checkline" style="margin:0;"><input id="show-stripe" type="checkbox" checked> Farbigen Seitenstrich anzeigen</label>
+       </div>
+      </fieldset>
       <p class="settings-api-note">Das Widget ruft Senderinformationen und aktuelle Musiktitel direkt über die öffentliche laut.fm-API ab. Titel, Künstler und Cover werden regelmäßig aktualisiert. Zum Hören öffnet sich der Universal laut.fm Webplayer mit deinen gewählten Einstellungen.</p>
      </section>
      <section class="preview-card">
@@ -727,7 +776,11 @@ button:active {
        <legend style="padding:0 5px;color:var(--muted);font-size:11px;font-weight:700;">Cover-Anzeige im Popup Webplayer</legend>
        <label class="checkline"><input name="cover-mode" type="radio" value="logo" id="cover-logo"> Nur Senderlogo</label>
        <label class="checkline"><input name="cover-mode" type="radio" value="artists" id="cover-artists" checked> Künstlerbilder und Senderlogo</label>
+       <label class="checkline"><input name="art-format" type="radio" value="square" id="art-format-square" checked> Quadratisch (1:1) – Standard</label>
+       <label class="checkline"><input name="art-format" type="radio" value="auto" id="art-format-auto">  Rechteckige Künstlerbilder (Originalformat laut.fm)</label>
       </fieldset>
+      
+      
       <fieldset class="field sender-link-options" style="border:1px solid rgba(148,184,230,.2);border-radius:12px;padding:10px 12px;margin:0 0 13px;">
        <legend style="padding:0 5px;color:var(--muted);font-size:11px;font-weight:700;">Senderlinks im Popup Webplayer anzeigen</legend>
        <label class="checkline"><input id="show-external-website" type="checkbox"> Externe Sender-Website anzeigen</label>
@@ -803,19 +856,23 @@ button:active {
    </section>
   </main>
   <script>
-   "use strict"; const $=id=>document.getElementById(id); const params=new URLSearchParams(location.search); const initialStation=(params.get("station")||"").trim().toLowerCase(); const validColor=v=>/^#[0-9a-f]{6}$/i.test(v); function applyTheme(){  const accent=(params.get("accent")||"3988ff").replace("#","");  const bg=(params.get("bg")||"10233d").replace("#","");  const text=(params.get("text")||"f4f8ff").replace("#","");  const cyan=params.get("cyan")||"48d6f4";  if(/^[0-9a-f]{6}$/i.test(accent))document.documentElement.style.setProperty("--blue","#"+accent);  if(/^[0-9a-f]{6}$/i.test(bg))document.documentElement.style.setProperty("--panel-bg","#"+bg);  if(/^[0-9a-f]{6}$/i.test(text))document.documentElement.style.setProperty("--text","#"+text);  if(/^[0-9a-f]{6}$/i.test(cyan))document.documentElement.style.setProperty("--cyan","#"+cyan);  } const form=$("station-form"),input=$("station-input"),entry=$("entry-screen"),widget=$("widget-screen"); const stationEl=$("station"),artistEl=$("artist"),trackEl=$("track"),trackText=trackEl.querySelector(".track-text"),artEl=$("art"),openEl=$("open-player"); let station="",stationLogo="",refreshTimer=null,currentTrack="Aktuell kein Titel verfügbar",trackMeasureFrame=0; function updateTrackLayout(){  cancelAnimationFrame(trackMeasureFrame);  trackMeasureFrame=requestAnimationFrame(()=>{   trackEl.classList.remove("scrolling");   trackText.textContent=currentTrack;   if(trackText.scrollWidth>trackEl.clientWidth+3){    trackText.textContent=currentTrack+"　　 •　　 "+currentTrack+"　　 •　　 ";    trackEl.style.setProperty("--marquee-duration",Math.max(12,Math.min(32,trackText.scrollWidth/24))+"s");    trackEl.classList.add("scrolling");   }  }); } function setTrack(value){currentTrack=String(value||"Aktuell kein Titel verfügbar");updateTrackLayout()} if("ResizeObserver" in window){new ResizeObserver(updateTrackLayout).observe(trackEl)} input.value=initialStation; function showImage(url){  if(!url){artEl.innerHTML='<span class="fallback" aria-hidden="true">♫</span>';return}  const img=new Image();img.alt="Aktuelles Cover oder Senderlogo";  img.onload=()=>artEl.replaceChildren(img);  img.onerror=()=>{if(stationLogo&&url!==stationLogo)showImage(stationLogo);else artEl.innerHTML='<span class="fallback" aria-hidden="true">♫</span>'};  img.src=url; } async function loadStation(){  try{const r=await fetch("https://api.laut.fm/station/"+encodeURIComponent(station),{cache:"no-store"});if(!r.ok)throw Error("Station nicht gefunden");  const d=await r.json();stationEl.textContent=d.display_name||d.name||station;  stationLogo=d.images&&d.images.station?d.images.station:"";if(stationLogo)showImage(stationLogo);  }catch(e){stationEl.textContent=station;artistEl.textContent="Senderinformationen nicht verfügbar";setTrack("Stationsnamen bitte prüfen");console.warn(e)} } async function loadSong(){  try{const r=await fetch("https://api.laut.fm/station/"+encodeURIComponent(station)+"/current_song",{cache:"no-store"});if(!r.ok)throw Error("Titelinformationen nicht verfügbar");  const d=await r.json(),a=d.artist&&d.artist.name?d.artist.name:"";  artistEl.textContent=a||(d.type==="song"?"Titel läuft":"laut.fm Live");  setTrack(d.title||"Aktuell kein Titel verfügbar");  const cover=d.type==="song"&&d.artist?(d.artist.image||d.artist.thumb||""):"";showImage(cover||stationLogo);  }catch(e){artistEl.textContent="Titel momentan nicht verfügbar";setTrack("Bitte später erneut versuchen");if(stationLogo)showImage(stationLogo);console.warn(e)} } function openStation(value){  const chosen=String(value||"").trim().toLowerCase();  if(!/^[a-z0-9_-]{1,80}$/.test(chosen)){$("entry-error").textContent="Bitte einen gültigen laut.fm-Stationsnamen eingeben.";input.focus();return}  station=chosen;$("entry-error").textContent="";document.documentElement.classList.add("widget-mode");document.body.classList.add("widget-mode");document.documentElement.style.setProperty("color-scheme","normal","important");const panel=document.querySelector(".panel");panel.classList.add("widget-mode");panel.style.setProperty("background","transparent","important");panel.style.setProperty("background-image","none","important");panel.style.setProperty("box-shadow","none","important");panel.style.setProperty("border","0","important");entry.hidden=true;widget.hidden=false;  const url=new URL(location.href);url.searchParams.set("station",station);history.replaceState({}, "", url);  // Gewählte Widget-Farben an den eigenständigen Universal Player weitergeben.
+   "use strict"; const $=id=>document.getElementById(id); const params=new URLSearchParams(location.search); const initialStation=(params.get("station")||"").trim().toLowerCase(); const validColor=v=>/^#[0-9a-f]{6}$/i.test(v); function applyTheme(){  const accent=(params.get("accent")||"3988ff").replace("#","");  const bg=(params.get("bg")||"10233d").replace("#","");  const text=(params.get("text")||"f4f8ff").replace("#","");  const cyan=params.get("cyan")||"48d6f4";  const stationColor=params.get("stationcolor")||"9db0ca";  const trackColor=params.get("trackcolor")||"d0d9e8";  const liveColor=params.get("livecolor")||cyan;  if(/^[0-9a-f]{6}$/i.test(stationColor))document.documentElement.style.setProperty("--station-color","#"+stationColor.replace("#",""));  if(/^[0-9a-f]{6}$/i.test(trackColor))document.documentElement.style.setProperty("--track-color","#"+trackColor.replace("#",""));  if(/^[0-9a-f]{6}$/i.test(liveColor))document.documentElement.style.setProperty("--live-color","#"+liveColor.replace("#",""));  if(/^[0-9a-f]{6}$/i.test(accent))document.documentElement.style.setProperty("--blue","#"+accent);  if(/^[0-9a-f]{6}$/i.test(bg))document.documentElement.style.setProperty("--panel-bg","#"+bg);  if(/^[0-9a-f]{6}$/i.test(text))document.documentElement.style.setProperty("--text","#"+text);  if(/^[0-9a-f]{6}$/i.test(cyan))document.documentElement.style.setProperty("--cyan","#"+cyan);  } const form=$("station-form"),input=$("station-input"),entry=$("entry-screen"),widget=$("widget-screen"); const stationEl=$("station"),artistEl=$("artist"),trackEl=$("track"),trackText=trackEl.querySelector(".track-text"),artEl=$("art"),openEl=$("open-player"); let station="",stationLogo="",refreshTimer=null,currentTrack="Aktuell kein Titel verfügbar",trackMeasureFrame=0; function updateTrackLayout(){  cancelAnimationFrame(trackMeasureFrame);  trackMeasureFrame=requestAnimationFrame(()=>{   trackEl.classList.remove("scrolling");   trackText.textContent=currentTrack;   if(trackText.scrollWidth>trackEl.clientWidth+3){    trackText.textContent=currentTrack+"　　 •　　 "+currentTrack+"　　 •　　 ";    trackEl.style.setProperty("--marquee-duration",Math.max(12,Math.min(32,trackText.scrollWidth/24))+"s");    trackEl.classList.add("scrolling");   }  }); } function setTrack(value){currentTrack=String(value||"Aktuell kein Titel verfügbar");updateTrackLayout()} if("ResizeObserver" in window){new ResizeObserver(updateTrackLayout).observe(trackEl)} input.value=initialStation; function showImage(url){  if(!url){artEl.innerHTML='<span class="fallback" aria-hidden="true">♫</span>';return}  const img=new Image();img.alt="Aktuelles Cover oder Senderlogo";  img.onload=()=>artEl.replaceChildren(img);  img.onerror=()=>{if(stationLogo&&url!==stationLogo)showImage(stationLogo);else artEl.innerHTML='<span class="fallback" aria-hidden="true">♫</span>'};  img.src=url; } async function loadStation(){  try{const r=await fetch("https://api.laut.fm/station/"+encodeURIComponent(station),{cache:"no-store"});if(!r.ok)throw Error("Station nicht gefunden");  const d=await r.json();stationEl.textContent=d.display_name||d.name||station;  stationLogo=d.images&&d.images.station?d.images.station:"";if(stationLogo)showImage(stationLogo);  }catch(e){stationEl.textContent=station;artistEl.textContent="Senderinformationen nicht verfügbar";setTrack("Stationsnamen bitte prüfen");console.warn(e)} } async function loadSong(){  try{const r=await fetch("https://api.laut.fm/station/"+encodeURIComponent(station)+"/current_song",{cache:"no-store"});if(!r.ok)throw Error("Titelinformationen nicht verfügbar");  const d=await r.json(),a=d.artist&&d.artist.name?d.artist.name:"";  artistEl.textContent=a||(d.type==="song"?"Titel läuft":"laut.fm Live");  setTrack(d.title||"Aktuell kein Titel verfügbar");  const cover=d.type==="song"&&d.artist?(d.artist.image||d.artist.thumb||""):"";showImage(cover||stationLogo);  }catch(e){artistEl.textContent="Titel momentan nicht verfügbar";setTrack("Bitte später erneut versuchen");if(stationLogo)showImage(stationLogo);console.warn(e)} } function openStation(value){  const chosen=String(value||"").trim().toLowerCase();  if(!/^[a-z0-9_-]{1,80}$/.test(chosen)){$("entry-error").textContent="Bitte einen gültigen laut.fm-Stationsnamen eingeben.";input.focus();return}  station=chosen;$("entry-error").textContent="";widget.classList.toggle("font-normal",params.get("font")==="normal");widget.classList.toggle("no-stripe",params.get("stripe")==="0");document.documentElement.classList.add("widget-mode");document.body.classList.add("widget-mode");document.documentElement.style.setProperty("color-scheme","normal","important");const panel=document.querySelector(".panel");panel.classList.add("widget-mode");panel.style.setProperty("background","transparent","important");panel.style.setProperty("background-image","none","important");panel.style.setProperty("box-shadow","none","important");panel.style.setProperty("border","0","important");entry.hidden=true;widget.hidden=false;  const url=new URL(location.href);url.searchParams.set("station",station);history.replaceState({}, "", url);  // Gewählte Widget-Farben an den eigenständigen Universal Player weitergeben.
   const playerUrl = new URL("https://lfm-player.github.io/stream.laut.fm/");  playerUrl.searchParams.set("station", station);  const selectedAccent = params.get("accent") || "4d7cfe";  const selectedBg = params.get("bg") || "121a2f";  const selectedText = params.get("text") || "f5f7fb";  if (/^[0-9a-f]{6}$/i.test(selectedAccent.replace("#",""))) playerUrl.searchParams.set("accent", selectedAccent.replace("#",""));  if (/^[0-9a-f]{6}$/i.test(selectedBg.replace("#",""))) playerUrl.searchParams.set("bg", selectedBg.replace("#",""));  if (/^[0-9a-f]{6}$/i.test(selectedText.replace("#",""))) playerUrl.searchParams.set("text", selectedText.replace("#",""));
   if (params.get("website") === "1") playerUrl.searchParams.set("website", "1");
   if (params.get("lautfm_page") === "1") playerUrl.searchParams.set("lautfm_page", "1");
   if (params.get("images") === "logo") playerUrl.searchParams.set("images", "logo");
-  openEl.href = playerUrl.toString();  openEl.target = (params.get("openmode") || "popup") === "popup" ? "lautfmPlayerPopup" : "_blank";  stationEl.textContent=station;artistEl.textContent="Lade aktuellen Titel …";setTrack("Senderinformationen werden geladen");stationLogo="";  showImage("");  loadStation();loadSong();  if(refreshTimer)clearInterval(refreshTimer);refreshTimer=setInterval(loadSong,15000); } form.addEventListener("submit",e=>{e.preventDefault();openStation(input.value)});  openEl.addEventListener("click",e=>{if((params.get("openmode") || "popup") !== "popup") return;e.preventDefault();window.open(openEl.href,"lautfmPlayerPopup","popup=yes,width=480,height=650,resizable=yes,scrollbars=yes")});  function setupBuilder(){  const builder=$("builder-screen");  builder.hidden=false;  const stationInput=$("builder-station");  const fields=[["accent","3988ff"],["bg","10233d"],["text","f4f8ff"]];  function cleanHex(v,fallback){return validColor(v)?v:fallback}  function makeUrl(){   const base=new URL(location.href);   base.search="";   base.hash="";   base.searchParams.set("station",(stationInput.value.trim().toLowerCase()||"eins"));   base.searchParams.set("accent",cleanHex($("accent-hex").value,"#3988ff").slice(1));   base.searchParams.set("bg",cleanHex($("bg-hex").value,"#10233d").slice(1));   base.searchParams.set("text",cleanHex($("text-hex").value,"#f4f8ff").slice(1));   base.searchParams.set("openmode",$("player-open-mode").value);
+  if (params.get("cover") === "auto") playerUrl.searchParams.set("cover", "auto");
+  openEl.href = playerUrl.toString();  openEl.target = (params.get("openmode") || "popup") === "popup" ? "lautfmPlayerPopup" : "_blank";  stationEl.textContent=station;artistEl.textContent="Lade aktuellen Titel …";setTrack("Senderinformationen werden geladen");stationLogo="";  showImage("");  loadStation();loadSong();  if(refreshTimer)clearInterval(refreshTimer);refreshTimer=setInterval(loadSong,15000); } form.addEventListener("submit",e=>{e.preventDefault();openStation(input.value)});  openEl.addEventListener("click",e=>{if((params.get("openmode") || "popup") !== "popup") return;e.preventDefault();window.open(openEl.href,"lautfmPlayerPopup","popup=yes,width=480,height=650,resizable=yes,scrollbars=yes")});  function setupBuilder(){  const builder=$("builder-screen");  builder.hidden=false;  const stationInput=$("builder-station");  const fields=[["accent","3988ff"],["bg","10233d"],["text","f4f8ff"],["station-text","9db0ca"],["track-text","d0d9e8"],["live-text","48d6f4"]];  function cleanHex(v,fallback){return validColor(v)?v:fallback}  function makeUrl(){   const base=new URL(location.href);   base.search="";   base.hash="";   base.searchParams.set("station",(stationInput.value.trim().toLowerCase()||"eins"));   base.searchParams.set("accent",cleanHex($("accent-hex").value,"#3988ff").slice(1));   base.searchParams.set("bg",cleanHex($("bg-hex").value,"#10233d").slice(1));   base.searchParams.set("text",cleanHex($("text-hex").value,"#f4f8ff").slice(1));
+   base.searchParams.set("stationcolor",cleanHex($("station-text-hex").value,"#9db0ca").slice(1));
+   base.searchParams.set("trackcolor",cleanHex($("track-text-hex").value,"#d0d9e8").slice(1));
+   base.searchParams.set("livecolor",cleanHex($("live-text-hex").value,"#48d6f4").slice(1));   base.searchParams.set("openmode",$("player-open-mode").value);
    if($("show-external-website").checked)base.searchParams.set("website","1");
    if($("show-lautfm-page").checked)base.searchParams.set("lautfm_page","1");
-   if($("cover-logo").checked)base.searchParams.set("images","logo");
+   if($("cover-logo").checked)base.searchParams.set("images","logo");if(document.querySelector('input[name="art-format"]:checked').value==="auto")base.searchParams.set("cover","auto");if(document.querySelector('input[name="font-weight"]:checked').value==="normal")base.searchParams.set("font","normal");if(!$("show-stripe").checked)base.searchParams.set("stripe","0");
    return base.href;  }  function update(){   const url=makeUrl();   $("preview-frame").src=url;   const escaped=url.replace(/&/g,"&amp;").replace(/"/g,"&quot;");   $("embed-code").value='<iframe src="'+escaped+'" width="100%" height="150" style="display:block;border:0;background:transparent;max-width:100%;" allowtransparency="true" scrolling="no" loading="lazy" title="laut.fm Webradio"></iframe>';   document.documentElement.style.setProperty("--blue",cleanHex($("accent-hex").value,"#3988ff"));  }  fields.forEach(([key,def])=>{   const picker=$(key+"-picker"),hex=$(key+"-hex");   picker.addEventListener("input",()=>{hex.value=picker.value;update()});   hex.addEventListener("change",()=>{hex.value=cleanHex(hex.value,"#"+def);picker.value=hex.value;update()});   hex.addEventListener("input",()=>{if(validColor(hex.value)){picker.value=hex.value;update()}});  });  stationInput.addEventListener("input",update);   $("player-open-mode").addEventListener("change",update);
   $("show-external-website").addEventListener("change",update);
   $("show-lautfm-page").addEventListener("change",update);
-  document.querySelectorAll('input[name="cover-mode"]').forEach(radio=>radio.addEventListener("change",update));
+  document.querySelectorAll('input[name="cover-mode"]').forEach(radio=>radio.addEventListener("change",update));document.querySelectorAll('input[name="art-format"],input[name="font-weight"]').forEach(radio=>radio.addEventListener("change",update));$("show-stripe").addEventListener("change",update);
   document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{   const c=btn.dataset.color;$("accent-picker").value=c;$("accent-hex").value=c;   document.querySelectorAll(".preset").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));   update();  }));  $("copy-code").addEventListener("click",async()=>{   const output=$("embed-code");   try{await navigator.clipboard.writeText(output.value);$("copy-status").textContent="Einbettungscode wurde kopiert."}   catch(e){output.focus();output.select();try{document.execCommand("copy");$("copy-status").textContent="Einbettungscode wurde kopiert."}catch(_){$("copy-status").textContent="Bitte den Code markieren und manuell kopieren."}}  });  update(); } if(initialStation){applyTheme();openStation(initialStation)}else{entry.hidden=true;setupBuilder()}
   </script>
  </body>
