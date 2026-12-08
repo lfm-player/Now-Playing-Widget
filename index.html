@@ -17,8 +17,8 @@
     --track-color:#d0d9e8;
     --live-color:#48d6f4;
     --station-weight:650;
-    --artist-weight:800;
-    --track-weight:400;
+    --artist-weight:400
+    --track-weight:800
     --live-weight:850;
     --blue:#3988ff;
     --cyan:#48d6f4;
@@ -228,10 +228,10 @@ button:active {
     white-space:nowrap
 }
 .artist {
-    margin:0 0 3px;
+    margin:0;
     color:var(--text);
-    font-size:16px;
-    line-height:1.25;
+    font-size: 13px;
+    line-height:1.35;
     overflow:hidden;
     text-overflow:ellipsis;
     white-space:nowrap
@@ -240,10 +240,10 @@ button:active {
     display:block;
     min-width:0;
     width:100%;
-    margin:0;
+    margin:0 0 3px;
     color:var(--track-color);
-    font-size:13px;
-    line-height:1.35;
+    font-size: 16px;
+    line-height: 1.25;
     overflow:hidden;
     white-space:nowrap
 }
@@ -555,10 +555,10 @@ button:active {
         border-radius:10px
     }
     .artist {
-        font-size:14px
+        font-size:12px
     }
     .track {
-        font-size:12px
+        font-size: 14px
     }
     .action {
         grid-column:1/-1;
@@ -588,10 +588,10 @@ button:active {
         gap:6px
     }
     .artist {
-        font-size:13px
+        font-size:11px
     }
     .track {
-        font-size:11px
+        font-size: 13px
     }
     .action {
         font-size:11px;
@@ -755,11 +755,11 @@ button:active {
          <label class="checkline"><input name="station-weight" type="radio" value="bold" checked> Fett</label>
          <label class="checkline"><input name="station-weight" type="radio" value="normal"> Normal</label></div>
         <div><div style="font-size:11px;color:var(--muted);font-weight:700;margin:5px 0;">Künstler</div>
-         <label class="checkline"><input name="artist-weight" type="radio" value="bold" checked> Fett</label>
-         <label class="checkline"><input name="artist-weight" type="radio" value="normal"> Normal</label></div>
+         <label class="checkline"><input name="artist-weight" type="radio" value="bold"> Fett</label>
+         <label class="checkline"><input name="artist-weight" type="radio" value="normal" checked> Normal</label></div>
         <div><div style="font-size:11px;color:var(--muted);font-weight:700;margin:5px 0;">Musiktitel</div>
-         <label class="checkline"><input name="track-weight" type="radio" value="bold"> Fett</label>
-         <label class="checkline"><input name="track-weight" type="radio" value="normal" checked> Normal</label></div>
+         <label class="checkline"><input name="track-weight" type="radio" value="bold" checked> Fett</label>
+         <label class="checkline"><input name="track-weight" type="radio" value="normal"> Normal</label></div>
         <div><div style="font-size:11px;color:var(--muted);font-weight:700;margin:5px 0;">LIVE-Anzeige</div>
          <label class="checkline"><input name="live-weight" type="radio" value="bold" checked> Fett</label>
          <label class="checkline"><input name="live-weight" type="radio" value="normal"> Normal</label></div>
@@ -856,13 +856,13 @@ button:active {
        laut.fm
       </span>
      </div>
-     <p class="artist" id="artist">
-      Lade Sender …
-     </p>
      <p class="track" id="track">
       <span class="track-text">
        Aktuelle Musikinformationen werden geladen
       </span>
+     </p>
+      <p class="artist" id="artist">
+      Lade Sender …
      </p>
     </section>
     <a class="action" href="#" id="open-player" rel="noopener" target="_blank">
@@ -877,7 +877,7 @@ button:active {
   <script>
    "use strict"; const $=id=>document.getElementById(id); const params=new URLSearchParams(location.search); const initialStation=(params.get("station")||"").trim().toLowerCase(); const currentLanguage=params.get("lang")==="en"?"en":"de"; const isEnglish=currentLanguage==="en"; const words={de:{now:"Now Playing",listen:"Im Webplayer hören",loading:"Lade aktuellen Titel …",loadingInfo:"Senderinformationen werden geladen",noTrack:"Aktuell kein Titel verfügbar",stationUnavailable:"Senderinformationen nicht verfügbar",checkStation:"Stationsnamen bitte prüfen",songUnavailable:"Titel momentan nicht verfügbar",tryLater:"Bitte später erneut versuchen",stationError:"Bitte einen gültigen laut.fm-Stationsnamen eingeben.",stationMissing:"Station nicht gefunden",trackUnavailable:"Titelinformationen nicht verfügbar",live:"laut.fm Live",song:"Titel läuft",coverAlt:"Aktuelles Cover oder Senderlogo"},en:{now:"Now Playing",listen:"Open Web Player",loading:"Loading current track …",loadingInfo:"Loading station information",noTrack:"No track currently available",stationUnavailable:"Station information unavailable",checkStation:"Please check the station name",songUnavailable:"Track currently unavailable",tryLater:"Please try again later",stationError:"Please enter a valid laut.fm station name.",stationMissing:"Station not found",trackUnavailable:"Track information unavailable",live:"laut.fm Live",song:"Now playing",coverAlt:"Current cover or station logo"}}; const t=key=>words[currentLanguage][key]||words.de[key]||key; const validColor=v=>/^#[0-9a-f]{6}$/i.test(v); function applyTheme(){  const accent=(params.get("accent")||"3988ff").replace("#","");  const bg=(params.get("bg")||"10233d").replace("#","");  const text=(params.get("text")||"f4f8ff").replace("#","");  const cyan=params.get("cyan")||"48d6f4";  const stationColor=params.get("stationcolor")||"9db0ca";  const trackColor=params.get("trackcolor")||"d0d9e8";  const liveColor=params.get("livecolor")||cyan;  if(/^[0-9a-f]{6}$/i.test(stationColor))document.documentElement.style.setProperty("--station-color","#"+stationColor.replace("#",""));  if(/^[0-9a-f]{6}$/i.test(trackColor))document.documentElement.style.setProperty("--track-color","#"+trackColor.replace("#",""));  if(/^[0-9a-f]{6}$/i.test(liveColor))document.documentElement.style.setProperty("--live-color","#"+liveColor.replace("#",""));  if(/^[0-9a-f]{6}$/i.test(accent))document.documentElement.style.setProperty("--blue","#"+accent);  if(/^[0-9a-f]{6}$/i.test(bg))document.documentElement.style.setProperty("--panel-bg","#"+bg);  if(/^[0-9a-f]{6}$/i.test(text))document.documentElement.style.setProperty("--text","#"+text);  if(/^[0-9a-f]{6}$/i.test(cyan))document.documentElement.style.setProperty("--cyan","#"+cyan);
   const legacyNormal=params.get("font")==="normal";
-  [["stationweight","--station-weight",650],["artistweight","--artist-weight",legacyNormal?400:800],["trackweight","--track-weight",400],["liveweight","--live-weight",850]].forEach(([param,variable,defaultValue])=>{
+  [["stationweight","--station-weight",650],["artistweight","--track-weight",800],["trackweight","--artist-weight",400],["liveweight","--live-weight",850]].forEach(([param,variable,defaultValue])=>{
    const value=params.get(param);
    document.documentElement.style.setProperty(variable,value==="normal"?"400":value==="bold"?"700":String(defaultValue));
   });
@@ -929,7 +929,7 @@ button:active {
    if($("show-lautfm-page").checked)base.searchParams.set("lautfm_page","1");
    if($("cover-logo").checked)base.searchParams.set("images","logo");
     if(document.querySelector('input[name="art-format"]:checked').value==="auto")base.searchParams.set("cover","auto");
-    [["station-weight","stationweight"],["artist-weight","artistweight"],["track-weight","trackweight"],["live-weight","liveweight"]].forEach(([group,param])=>{
+    [["station-weight","stationweight"],["track-weight","artistweight"],["artist-weight","trackweight"],["live-weight","liveweight"]].forEach(([group,param])=>{
      const selected=document.querySelector('input[name="'+group+'"]:checked');
      if(selected && selected.value==="normal")base.searchParams.set(param,"normal");
      else if(selected)base.searchParams.set(param,"bold");
