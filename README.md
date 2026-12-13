@@ -47,7 +47,7 @@ Tipp: Passe bei Bedarf die Höhe (`height`) und die maximale Breite (`max-width`
 ## 🚀 Das bietet dir das Widget
 
 - Anzeige deines laut.fm-Sendernamens
-- Aktueller Interpret und Musiktitel
+- Aktueller Musiktitel und Interpret
 - Künstlerbild oder Senderlogo
 - Automatische Aktualisierung alle 15 Sekunden
 - Direkter Zugang zum Universal laut.fm Webplayer
