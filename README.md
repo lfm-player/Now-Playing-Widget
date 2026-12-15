@@ -90,7 +90,7 @@ Das Projekt ist als statische Website umgesetzt und benötigt keinen eigenen Web
 
 Wenn du das laut.fm Now Playing Widget über einen HTML-iframe in deine eigene Webseite einbindest, solltest du dies in deiner Datenschutzerklärung berücksichtigen.
 
-```html
+-------------
 ## Datenschutzhinweis: Webradio-Widget (GitHub Pages & laut.fm-API)
 
 Dieses Widget zeigt den aktuell gespielten Titel und Interpreten eines Webradios an und wird per `<iframe>` auf einer Webseite eingebunden. 
@@ -115,7 +115,7 @@ Bei der Nutzung werden technisch bedingt Verbindungsdaten an externe Dienste üb
   
 * GitHub Datenschutzhinweise: https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement
 * laut.fm Datenschutz: https://laut.fm/datenschutz
-...
+-------------
 
 **Weitere Informationen::** Informiere deine Besucher in deiner Datenschutzerklärung über die Einbindung des Widgets und die damit verbundenen externen Datenverbindungen. Prüfe außerdem, ob für deine konkrete Einbindung eine vorherige Einwilligung erforderlich ist.
 
