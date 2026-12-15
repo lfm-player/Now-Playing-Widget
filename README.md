@@ -90,23 +90,35 @@ Das Projekt ist als statische Website umgesetzt und benötigt keinen eigenen Web
 
 Wenn du das laut.fm Now Playing Widget über einen HTML-iframe in deine eigene Webseite einbindest, solltest du dies in deiner Datenschutzerklärung berücksichtigen.
 
-Beim Aufruf des Widgets wird eine Verbindung zu GitHub Pages hergestellt. Zur Anzeige der aktuellen Musikinformationen erfolgen außerdem Anfragen an die laut.fm-API. Je nach Verfügbarkeit und Einbindung können auch externe Bildserver kontaktiert werden.
+## Datenschutzhinweis: Webradio-Widget (GitHub Pages & laut.fm-API)
 
-Dabei können insbesondere folgende technische Daten übertragen werden:
+Dieses Widget zeigt den aktuell gespielten Titel und Interpreten eines Webradios an und wird per `<iframe>` auf einer Webseite eingebunden. 
 
-- IP-Adresse des Besuchers
-- Datum und Uhrzeit der Anfrage
-- Browser- und Geräteinformationen
-- Technische Verbindungsdaten
+Bei der Nutzung werden technisch bedingt Verbindungsdaten an externe Dienste übermittelt:
 
-Das Widget selbst verfügt über keine eigenen Tracking- oder Analysefunktionen und setzt nach der vorgesehenen Implementierung keine eigenen Tracking-Cookies.
+* **Hosting des Widgets (GitHub Pages):**  
+  Das Widget wird über **GitHub Pages** (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) ausgeliefert.
+  Beim Laden des iframes baut der Browser des Besuchers eine direkte Verbindung zu den Servern von GitHub auf.
+  Dabei werden die IP-Adresse sowie technische Browserdaten (z. B. Browsertyp, Betriebssystem, Uhrzeit) übertragen. GitHub bzw. Microsoft ist unter dem *EU-US Data Privacy Framework* zertifiziert.
 
-**Empfehlung:** Informiere deine Besucher in deiner Datenschutzerklärung über die Einbindung des Widgets und die damit verbundenen externen Datenverbindungen. Prüfe außerdem, ob für deine konkrete Einbindung eine vorherige Einwilligung erforderlich ist.
+* **Abruf der Programmdaten (laut.fm-API):**  
+  Um Titel und Interpret in Echtzeit anzuzeigen, fragt das Skript im Browser des Besuchers die Programmierschnittstelle (API) von **laut.fm** (laut.ag, Seestraße 9, 78464 Konstanz, Deutschland) ab.
+  Auch hierbei wird die IP-Adresse des Besuchers technisch notwendig an die Server von laut.fm übermittelt.
 
-Weitere Informationen:
+* **Cookies & Tracking:**  
+  Das reine Anzeige-Widget setzt selbst keine Tracking-Cookies und bindet keine Analyse-Tools ein.
 
-- GitHub Datenschutzhinweise: https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement
-- laut.fm Datenschutz: https://laut.fm/datenschutz
+* **Rechtsgrundlage (für Website-Betreiber):**  
+  Die Einbindung erfolgt in der Regel auf Grundlage des berechtigten Interesses an einer aktuellen und ansprechenden Darstellung des Online-Angebots gemäß **Art. 6 Abs. 1 lit. f DSGVO**.
+  Website-Betreiber, die dieses Widget einbinden, sollten diesen Hinweis in ihre eigene Datenschutzerklärung aufnehmen.
+  
+* GitHub Datenschutzhinweise: https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement
+* laut.fm Datenschutz: https://laut.fm/datenschutz
+
+**Weitere Informationen::** Informiere deine Besucher in deiner Datenschutzerklärung über die Einbindung des Widgets und die damit verbundenen externen Datenverbindungen. Prüfe außerdem, ob für deine konkrete Einbindung eine vorherige Einwilligung erforderlich ist.
+
+* GitHub Datenschutzhinweise: https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement
+* laut.fm Datenschutz: https://laut.fm/datenschutz
 
 ## 📄 Lizenz und Hinweise
 
