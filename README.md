@@ -90,6 +90,8 @@ Das Projekt ist als statische Website umgesetzt und benötigt keinen eigenen Web
 
 Wenn du das laut.fm Now Playing Widget über einen HTML-iframe in deine eigene Webseite einbindest, solltest du dies in deiner Datenschutzerklärung berücksichtigen.
 
+
+## Textbausteine für Deine Datenschutzerklärung
 -------------
 ## Datenschutzhinweis: Webradio-Widget (GitHub Pages & laut.fm-API)
 
