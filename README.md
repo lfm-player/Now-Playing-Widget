@@ -113,9 +113,9 @@ Bei der Nutzung werden technisch bedingt Verbindungsdaten an externe Dienste üb
 * laut.fm Datenschutz: https://laut.fm/datenschutz
 -------------
 
-**Weitere Informationen::** Informiere deine Besucher in deiner Datenschutzerklärung über die Einbindung des Widgets und die damit verbundenen externen Datenverbindungen. Prüfe außerdem, ob für deine konkrete Einbindung eine vorherige Einwilligung erforderlich ist.
+**Weitere Informationen::** Informiere deine Besucher in deiner Datenschutzerklärung über die Einbindung des Widgets und die damit verbundenen externen Datenverbindungen.
 
-* **Rechtsgrundlage (für Website-Betreiber):**  
+* **(für Website-Betreiber):**  
   Die Einbindung erfolgt in der Regel auf Grundlage des berechtigten Interesses an einer aktuellen und ansprechenden Darstellung des Online-Angebots gemäß **Art. 6 Abs. 1 lit. f DSGVO**.
   Website-Betreiber, die dieses Widget einbinden, sollten diesen Hinweis in ihre eigene Datenschutzerklärung aufnehmen.
   
