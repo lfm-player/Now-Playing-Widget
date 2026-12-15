@@ -118,6 +118,7 @@ Bei der Nutzung werden technisch bedingt Verbindungsdaten an externe Dienste üb
 * **(für Website-Betreiber):**  
   Die Einbindung erfolgt in der Regel auf Grundlage des berechtigten Interesses an einer aktuellen und ansprechenden Darstellung des Online-Angebots gemäß **Art. 6 Abs. 1 lit. f DSGVO**.
   Website-Betreiber, die dieses Widget einbinden, sollten diesen Hinweis in ihre eigene Datenschutzerklärung aufnehmen.
+  Da das Widget weder Tracking-Cookies setzt noch Analyse-Tools einbindet, ist kein Cookie-Banner erforderlich.
   
 -------------
 
