@@ -93,7 +93,7 @@ Wenn du das laut.fm Now Playing Widget über einen HTML-iframe in deine eigene W
 
 ## Textbausteine für Deine Datenschutzerklärung
 
-## Datenschutzhinweis: Webradio-Widget (GitHub Pages & laut.fm-API)
+**Datenschutzhinweis: Webradio-Widget (GitHub Pages & laut.fm-API)**
 
 Dieses Widget zeigt den aktuell gespielten Titel und Interpreten eines Webradios an und wird per `<iframe>` auf einer Webseite eingebunden. 
 
